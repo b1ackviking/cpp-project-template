@@ -54,7 +54,7 @@ source .venv/bin/activate
 conan install -pr:a default \
   -pr:a conan/<profile matching the compiler in use> \
   -c:a tools.cmake.cmaketoolchain:generator=<CMake generator> \
-  -c:h tools.build:compiler_executables='{"c": "<CC>", "cpp": "<CXX>"}' \
+  -c:a tools.build:compiler_executables='{"c": "<CC>", "cpp": "<CXX>"}' \
   -c:h tools.build:skip_test=<True|False> \
   -s:h build_type=<Debug|RelWithDebInfo|Release|MinSizeRel> -b missing .
 
@@ -100,8 +100,8 @@ GCOV=<"gcov" for GCC, "llvm-cov gcov" for Clang> gcovr
 conan install -pr:a default \
   -pr:a conan/<profile matching the compiler in use> \
   -c:a tools.cmake.cmaketoolchain:generator=<CMake generator> \
-  -c:h tools.env.virtualenv:powershell=pwsh \
-  -c:h tools.build:compiler_executables='{"c": "<CC>", "cpp": "<CXX>"}' \
+  -c:a tools.env.virtualenv:powershell=pwsh \
+  -c:a tools.build:compiler_executables='{"c": "<CC>", "cpp": "<CXX>"}' \
   -c:h tools.build:skip_test=<True|False> \
   -s:h build_type=<Debug|RelWithDebInfo|Release|MinSizeRel> -b missing .
 

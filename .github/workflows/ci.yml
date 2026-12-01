@@ -37,14 +37,14 @@ jobs:
               cc: gcc-15,
               cxx: g++-15,
               gcov: gcov-15,
-              profiles: '-pr:h conan/gcc15'
+              profiles: '-pr:a conan/gcc15'
             }
           - {
               name: 'Linux Clang',
               cc: clang-22,
               cxx: clang++-22,
               gcov: llvm-cov-22 gcov,
-              profiles: '-pr:h conan/clang22 -pr:h conan/libc++'
+              profiles: '-pr:a conan/clang22 -pr:a conan/libc++'
             }
     steps:
       - name: Checkout repository
@@ -84,7 +84,7 @@ jobs:
           uv run conan install .
           -b missing -pr:a default ${{ matrix.config.profiles }}
           -c:a tools.cmake.cmaketoolchain:generator=Ninja
-          -c:h tools.build:compiler_executables="{\"c\": \"${{ matrix.config.cc }}\", \"cpp\": \"${{ matrix.config.cxx }}\"}"
+          -c:a tools.build:compiler_executables="{\"c\": \"${{ matrix.config.cc }}\", \"cpp\": \"${{ matrix.config.cxx }}\"}"
           -s:h build_type=${{ matrix.build.type }}
 
       - name: Configure
@@ -131,7 +131,7 @@ jobs:
               cc: $(brew --prefix llvm@23)/bin/clang,
               cxx: $(brew --prefix llvm@23)/bin/clang++,
               gcov: $(brew --prefix llvm@23)/bin/llvm-cov gcov,
-              profiles: '-pr:h conan/clang23 -pr:h conan/libc++'
+              profiles: '-pr:a conan/clang23 -pr:a conan/libc++'
             }
     steps:
       - name: Checkout repository
@@ -167,7 +167,7 @@ jobs:
           uv run conan install .
           -b missing -pr:a default ${{ matrix.config.profiles }}
           -c:a tools.cmake.cmaketoolchain:generator=Ninja
-          -c:h tools.build:compiler_executables="{\"c\": \"${{ matrix.config.cc }}\", \"cpp\": \"${{ matrix.config.cxx }}\"}"
+          -c:a tools.build:compiler_executables="{\"c\": \"${{ matrix.config.cc }}\", \"cpp\": \"${{ matrix.config.cxx }}\"}"
           -s:h build_type=${{ matrix.build.type }}
 
       - name: Configure
@@ -209,7 +209,7 @@ jobs:
               name: 'Windows MSVC',
               cc: cl,
               cxx: cl,
-              profiles: '-pr:h conan/msvc195-md'
+              profiles: '-pr:a conan/msvc195-md'
             }
           - {
               name: 'Windows Clang',
@@ -252,8 +252,8 @@ jobs:
           uv run conan install .
           -b missing -pr:a default ${{ matrix.config.profiles }}
           -c:a tools.cmake.cmaketoolchain:generator=Ninja
-          -c:h tools.env.virtualenv:powershell=pwsh
-          -c:h tools.build:compiler_executables="{'c': '${{ matrix.config.cc }}', 'cpp': '${{ matrix.config.cxx }}'}"
+          -c:a tools.env.virtualenv:powershell=pwsh
+          -c:a tools.build:compiler_executables="{'c': '${{ matrix.config.cc }}', 'cpp': '${{ matrix.config.cxx }}'}"
           -s:h build_type=${{ matrix.build.type }}
 
       - name: Configure
