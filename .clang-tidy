@@ -14,6 +14,9 @@ Checks:
   - -llvm-prefer-static-over-anonymous-namespace
   - -llvm-use-ranges
   - -llvmlibc-*
+  # FIXME: https://github.com/llvm/llvm-project/issues/246857
+  # FIXME: https://github.com/llvm/llvm-project/issues/63939
+  - -misc-include-cleaner
   - -modernize-use-trailing-return-type
   - -performance-enum-size
   - -portability-avoid-pragma-once

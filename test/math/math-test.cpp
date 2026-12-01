@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include <math/math.hpp>
+import my.math;
 
 // NOLINTNEXTLINE
 TEST(Math, FibonacciWorks) {
