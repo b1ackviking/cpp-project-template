@@ -173,6 +173,7 @@ jobs:
       - name: Configure
         run: >
           uv run cmake --preset ${{ matrix.build.preset }}
+          -D CMAKE_CXX_STDLIB_MODULES_JSON=$(brew --prefix llvm@23)/lib/c++/libc++.modules.json
           -D ENABLE_COVERAGE:BOOL=${{ matrix.build.type == 'Debug' }}
           -D ENABLE_ASAN:BOOL=${{ matrix.build.type == 'Debug' }}
           -D ENABLE_UBSAN:BOOL=${{ matrix.build.type == 'Debug' }}

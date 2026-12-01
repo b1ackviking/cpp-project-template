@@ -1,7 +1,4 @@
 project(math)
 
-add_library(${PROJECT_NAME} INTERFACE)
-target_sources(
-  ${PROJECT_NAME}
-  INTERFACE FILE_SET HEADERS BASE_DIRS include FILES include/math/math.hpp
-)
+add_library(${PROJECT_NAME} STATIC)
+target_sources(${PROJECT_NAME} PUBLIC FILE_SET CXX_MODULES FILES math.cpp)

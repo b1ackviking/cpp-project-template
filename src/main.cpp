@@ -1,8 +1,7 @@
-#include <array>
 #include <fmt/base.h>
-#include <functional>
-#include <math/math.hpp>
-#include <numeric>
+
+import my.math;
+import std;
 
 int main(int, char**) {
   constexpr std::array indices{3, 4, 5, 7};

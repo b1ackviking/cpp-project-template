@@ -1,7 +1,9 @@
-#pragma once
-#include <cstdint>
+export module my.math;
+import std;
 
-namespace math {
+// cppcheck does not understand modules yet
+// cppcheck-suppress syntaxError
+export namespace math {
 #ifdef RECURSIVE_FIB
 inline
 #endif
