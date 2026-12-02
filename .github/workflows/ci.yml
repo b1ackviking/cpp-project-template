@@ -34,18 +34,22 @@ jobs:
         config:
           - {
               name: 'Linux GCC',
-              cc: gcc-15,
-              cxx: g++-15,
-              gcov: gcov-15,
-              profiles: '-pr:a conan/gcc15'
+              profiles: '-pr:a conan/gcc16',
+              cc: $(brew --prefix gcc@16)/bin/gcc-16,
+              cxx: $(brew --prefix gcc@16)/bin/g++-16,
+              gcov: $(brew --prefix gcc@16)/bin/gcov-16
             }
           - {
               name: 'Linux Clang',
-              cc: clang-22,
-              cxx: clang++-22,
-              gcov: llvm-cov-22 gcov,
-              profiles: '-pr:a conan/clang22 -pr:a conan/libc++'
+              profiles: '-pr:a conan/clang23 -pr:a conan/libc++',
+              cc: $(brew --prefix llvm@23)/bin/clang,
+              cxx: $(brew --prefix llvm@23)/bin/clang++,
+              gcov: $(brew --prefix llvm@23)/bin/llvm-cov gcov
             }
+        exclude:
+          # FIXME: https://github.com/llvm/llvm-project/issues/121709
+          - build: { type: RelWithDebInfo, preset: conan-relwithdebinfo }
+            config: { name: 'Linux Clang', profiles: '-pr:a conan/clang23 -pr:a conan/libc++', cc: $(brew --prefix llvm@23)/bin/clang, cxx: $(brew --prefix llvm@23)/bin/clang++, gcov: $(brew --prefix llvm@23)/bin/llvm-cov gcov }
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -62,12 +66,18 @@ jobs:
 
       - name: Install dependencies
         run: |
-          sudo apt install libc++-22-dev libc++abi-22-dev
-          sudo update-alternatives --install /usr/bin/clang-tidy clang-tidy /usr/bin/clang-tidy-22 100
           eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-          brew install cppcheck
+          brew install cppcheck gcc@16 llvm@23
           uv sync
           uv run conan profile detect
+          mkdir -p ~/.config/clang
+          echo "-L$HOMEBREW_PREFIX/opt/llvm/lib" > ~/.config/clang/clang++.cfg
+          echo "-stdlib=libc++" >> ~/.config/clang/clang++.cfg
+          echo "-unwindlib=libunwind" >> ~/.config/clang/clang++.cfg
+          echo "-rtlib=compiler-rt" >> ~/.config/clang/clang++.cfg
+          echo "-L$HOMEBREW_PREFIX/opt/llvm/lib" > ~/.config/clang/clang.cfg
+          echo "-unwindlib=libunwind" >> ~/.config/clang/clang.cfg
+          echo "-rtlib=compiler-rt" >> ~/.config/clang/clang.cfg
 
       - name: Cache Conan packages
         uses: actions/cache@v6
@@ -89,7 +99,9 @@ jobs:
 
       - name: Configure
         run: >
+          if [[ ${{ contains(matrix.config.cc, 'clang') }} == true ]]; then BUILD_RPATH="-D CMAKE_BUILD_RPATH=$(brew --prefix llvm@23)/lib"; fi;
           uv run cmake --preset ${{ matrix.build.preset }}
+          $BUILD_RPATH
           -D ENABLE_COVERAGE:BOOL=${{ matrix.build.type == 'Debug' }}
           -D ENABLE_ASAN:BOOL=${{ matrix.build.type == 'Debug' }}
           -D ENABLE_UBSAN:BOOL=${{ matrix.build.type == 'Debug' }}
@@ -107,9 +119,7 @@ jobs:
 
       - name: Collect test coverage
         if: matrix.build.type == 'Debug'
-        env:
-          GCOV: ${{ matrix.config.gcov }}
-        run: uv run gcovr
+        run: GCOV="${{ matrix.config.gcov }}" uv run gcovr
 
   build_macos:
     name: ${{ matrix.config.name }} ${{ matrix.build.type }}
@@ -218,6 +228,10 @@ jobs:
               cxx: clang++,
               profiles: '-pr:a conan/clang23'
             }
+        exclude:
+          # FIXME: https://github.com/microsoft/STL/pull/5982 is not yet shipped
+          # with visual studio on github actions runner
+          - config: { name: 'Windows Clang', cc: clang, cxx: clang++, profiles: '-pr:a conan/clang23' }
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
