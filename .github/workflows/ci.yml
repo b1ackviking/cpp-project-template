@@ -192,7 +192,7 @@ jobs:
 
   build_windows:
     name: ${{ matrix.config.name }} ${{ matrix.build.type }}
-    runs-on: windows-2025-vs2026
+    runs-on: windows-2025
     strategy:
       matrix:
         build:
