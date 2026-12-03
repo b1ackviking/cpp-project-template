@@ -30,10 +30,10 @@ constexpr auto fib(std::uint64_t n) {
     constexpr mat operator*(const mat& r) const noexcept {
       return mat{{
         {m[0][0] * r.m[0][0] + m[0][1] * r.m[1][0],
-         m[0][0] * r.m[0][1] + m[0][1] * r.m[1][1]},
+         m[0][0] * r.m[0][1] + m[0][1] * r.m[1][1]}, // NOLINT
         {m[1][0] * r.m[0][0] + m[1][1] * r.m[1][0],
-         m[1][0] * r.m[0][1] + m[1][1] * r.m[1][1]},
-      }};
+         m[1][0] * r.m[0][1] + m[1][1] * r.m[1][1]}, // NOLINT
+      }}; // NOLINT
     }
 
     constexpr mat& operator*=(const mat& r) noexcept {
@@ -45,7 +45,7 @@ constexpr auto fib(std::uint64_t n) {
       return vec{{
         m[0][0] * r.v[0] + m[0][1] * r.v[1],
         m[1][0] * r.v[0] + m[1][1] * r.v[1],
-      }};
+      }}; // NOLINT
     }
   };
 
@@ -53,7 +53,7 @@ constexpr auto fib(std::uint64_t n) {
   for (mat i{{
          {0, 1},
          {1, 1},
-       }};
+       }}; // NOLINT
        n; n >>= 1U, i *= i) {
     if (n & 1U) {
       v = i * v;
