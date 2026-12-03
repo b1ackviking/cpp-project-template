@@ -13,4 +13,13 @@ install(
   TARGETS ${PROJECT_NAME}
   RUNTIME_DEPENDENCY_SET ${PROJECT_NAME}_runtime_dependencies
 )
-install(RUNTIME_DEPENDENCY_SET ${PROJECT_NAME}_runtime_dependencies)
+install(
+  RUNTIME_DEPENDENCY_SET ${PROJECT_NAME}_runtime_dependencies
+  PRE_EXCLUDE_REGEXES
+    [[libc\.so\..*]]
+    [[libm\.so\..*]]
+    [[libpthread\.so\..*]]
+    [[ld-linux.*\.so\..*]]
+    [[libdl\.so\..*]]
+    [[librt\.so\..*]]
+)
