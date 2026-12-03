@@ -43,6 +43,11 @@ set(CMAKE_COLOR_DIAGNOSTICS ON)
 set(CMAKE_GTEST_DISCOVER_TESTS_DISCOVERY_MODE PRE_TEST)
 set(CMAKE_CTEST_ARGUMENTS --progress --output-on-failure --parallel)
 set(CMAKE_INSTALL_SBOM_FORMATS spdx)
+if(LINUX)
+  set(CMAKE_INSTALL_RPATH \$ORIGIN/../lib)
+elseif(APPLE)
+  set(CMAKE_INSTALL_RPATH @loader_path/../lib)
+endif()
 
 # Set a default build type if none was specified
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
