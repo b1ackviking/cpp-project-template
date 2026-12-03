@@ -21,6 +21,7 @@ jobs:
     name: ${{ matrix.config.name }} ${{ matrix.build.type }}
     runs-on: ubuntu-26.04
     strategy:
+      fail-fast: false
       matrix:
         build:
           - {
@@ -125,6 +126,7 @@ jobs:
     name: ${{ matrix.config.name }} ${{ matrix.build.type }}
     runs-on: xcode-27
     strategy:
+      fail-fast: false
       matrix:
         build:
           - {
@@ -205,6 +207,7 @@ jobs:
     name: ${{ matrix.config.name }} ${{ matrix.build.type }}
     runs-on: windows-2025
     strategy:
+      fail-fast: false
       matrix:
         build:
           - {
