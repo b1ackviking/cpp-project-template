@@ -9,7 +9,6 @@ project(
 )
 
 include(cmake/defaults.cmake)
-include(FindThreads)
 include(CTest)
 
 add_library(warnings INTERFACE)
