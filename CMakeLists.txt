@@ -5,6 +5,7 @@ project(
   VERSION 0.0.1
   DESCRIPTION "Tool configuration template"
   HOMEPAGE_URL https://github.com/b1ackviking/cpp-project-template
+  SPDX_LICENSE Unlicense
   LANGUAGES CXX
 )
 
