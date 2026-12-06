@@ -66,12 +66,7 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   )
 endif()
 
-# make sure the user doesn't play dirty with symlinks
-get_filename_component(srcdir "${CMAKE_SOURCE_DIR}" REALPATH)
-get_filename_component(bindir "${CMAKE_BINARY_DIR}" REALPATH)
-
-# disallow in-source builds
-if(srcdir PATH_EQUAL bindir)
+if(${CMAKE_SOURCE_DIR} PATH_EQUAL ${CMAKE_BINARY_DIR})
   message("######################################################")
   message("Warning: in-source builds are disabled")
   message("Please create a separate build directory and run cmake from there")
