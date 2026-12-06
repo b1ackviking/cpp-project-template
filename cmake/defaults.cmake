@@ -16,6 +16,8 @@ endif()
 option(ENABLE_HARDENINGS "Enable hardenings" OFF)
 
 # Useful CMake defaults
+include(CheckPIESupported)
+check_pie_supported()
 cmake_diagnostic(SET CMD_DEPRECATED FATAL_ERROR)
 cmake_diagnostic(SET CMD_STRICT FATAL_ERROR)
 cmake_diagnostic(SET CMD_UNINITIALIZED FATAL_ERROR)
@@ -343,12 +345,6 @@ function(enable_hardenings target_name)
             INTERFACE -fstack-clash-protection
           )
         endif()
-      endif()
-
-      check_cxx_compiler_flag(-fpie PIE)
-      if(PIE)
-        target_compile_options(${target_name} INTERFACE -fpie)
-        target_link_options(${target_name} INTERFACE -fpie)
       endif()
 
       check_cxx_compiler_flag(-fstack-protector-strong STACK_PROTECTOR)
