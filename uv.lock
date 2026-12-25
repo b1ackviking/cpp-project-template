@@ -190,7 +190,7 @@ wheels = [
 
 [[package]]
 name = "conan"
-version = "2.35.0"
+version = "2.36.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "colorama" },
@@ -203,9 +203,9 @@ dependencies = [
     { name = "truststore" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4c/14/d3824894e79e48cf8b9c039db10c31304611dd4dd7e7e4b3defc7d0a89b6/conan-2.35.0.tar.gz", hash = "sha256:eb983548c58f384ee7c147dcc6b30bc8605c6e522cbc973f23d600568ff6e5be", size = 627025, upload-time = "2026-11-30T16:05:56.694Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/be/8b/a8da578cd1c845ee17c96681933ebfb51ca449628b87629189a8aa52e8d6/conan-2.36.0.tar.gz", hash = "sha256:1edf6405e6e9ec8ae4e8c9433d9a8ec71eec73c381144c58997062c45db4eee0", size = 634088, upload-time = "2026-12-21T12:26:04.409Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/25/d8/76d88ea8ef16af8e6c2f4b169d390a09509151681e4e8fc83d96168cba8a/conan-2.35.0-py3-none-any.whl", hash = "sha256:65a366eeff45ca6e035da6deb70e9375e024706fffbfdfa4bbd5a7bb546a2b50", size = 765663, upload-time = "2026-11-30T16:05:54.726Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/d6/cd036cdea447de6181a52f991fddc697047a3767b3529964bf35a7a4fd0e/conan-2.36.0-py3-none-any.whl", hash = "sha256:cd3de7576dd74f5e3a9565e6716622bb1c32498c7067b89757b11ba2c4052323", size = 773372, upload-time = "2026-12-21T12:26:02.395Z" },
 ]
 
 [[package]]
